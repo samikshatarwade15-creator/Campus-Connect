@@ -1,7 +1,10 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
 export const DEMO_USER_ID = '22222222-2222-2222-2222-222222222222'
 
 async function request(path, options = {}) {
+  if (!API_BASE) {
+    throw new Error('CampusConnect API URL is not configured. Set VITE_API_BASE_URL.')
+  }
   let response
   try {
     response = await fetch(`${API_BASE}/api${path}`, {

@@ -8,10 +8,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for frontend integration (React / Vite)
+# Allow the deployed frontend and local Vite development server.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins for local workshop development
+    allow_origins=[
+        "https://campus-connect-9ajy.vercel.app",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
